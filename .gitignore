@@ -4,11 +4,15 @@
 *.tfstate.*
 crash.log
 crash.*.log
-.terraform.lock.hcl
 
 # Sensitive variable files
 *.tfvars
 *.tfvars.json
+
+# Sensitive files
+*.pem
+*.key
+.env
 
 # Override files
 override.tf

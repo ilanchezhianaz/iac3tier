@@ -4,12 +4,8 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
 
   tags = {
-    Name        = "${var.project_name}-VPC"
-    Environment = var.environment
-    Project     = var.project_name
-    Owner       = var.owner
-    ManagedBy   = "Terraform"
-    Purpose     = "AWS 3-Tier Architecture"
+    Name    = "${var.project_name}-VPC"
+    Purpose = "AWS 3-Tier Architecture"
   }
 }
 
