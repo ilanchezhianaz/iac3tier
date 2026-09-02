@@ -1,6 +1,6 @@
-# =========================================================
+# ============================================================
 # EC2 SSM IAM ROLE
-# =========================================================
+# ============================================================
 
 resource "aws_iam_role" "ec2_ssm" {
   name = "${var.project_name}-EC2-SSM-Role"
@@ -27,18 +27,20 @@ resource "aws_iam_role" "ec2_ssm" {
   }
 }
 
-# =========================================================
+
+# ============================================================
 # SYSTEMS MANAGER
-# =========================================================
+# ============================================================
 
 resource "aws_iam_role_policy_attachment" "ec2_ssm" {
   role       = aws_iam_role.ec2_ssm.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
-# =========================================================
+
+# ============================================================
 # SECRETS MANAGER ACCESS
-# =========================================================
+# ============================================================
 
 resource "aws_iam_role_policy" "ec2_secrets_manager" {
   name = "${var.project_name}-EC2-SecretsManager-Access"
@@ -53,7 +55,6 @@ resource "aws_iam_role_policy" "ec2_secrets_manager" {
         Effect = "Allow"
 
         Action = [
-          "secretsmanager:PutSecretValue",
           "secretsmanager:GetSecretValue"
         ]
 
@@ -66,12 +67,14 @@ resource "aws_iam_role_policy" "ec2_secrets_manager" {
   })
 }
 
-# =========================================================
+
+# ============================================================
 # EC2 INSTANCE PROFILE
-# =========================================================
+# ============================================================
 
 resource "aws_iam_instance_profile" "ec2_ssm" {
   name = "${var.project_name}-EC2-SSM-Profile"
+
   role = aws_iam_role.ec2_ssm.name
 
   tags = {

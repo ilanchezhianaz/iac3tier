@@ -1,6 +1,6 @@
-# =========================================================
+# ============================================================
 # VPC
-# =========================================================
+# ============================================================
 
 output "vpc_id" {
   description = "VPC ID"
@@ -12,9 +12,10 @@ output "vpc_cidr" {
   value       = aws_vpc.main.cidr_block
 }
 
-# =========================================================
+
+# ============================================================
 # SUBNETS
-# =========================================================
+# ============================================================
 
 output "internet_subnet_a_id" {
   description = "Internet subnet A ID"
@@ -36,9 +37,10 @@ output "intranet_subnet_b_id" {
   value       = aws_subnet.intranet_b.id
 }
 
-# =========================================================
+
+# ============================================================
 # WINDOWS EC2
-# =========================================================
+# ============================================================
 
 output "windows_web_a_instance_id" {
   description = "Windows Web A instance ID"
@@ -60,9 +62,10 @@ output "windows_web_b_private_ip" {
   value       = aws_instance.web_b.private_ip
 }
 
-# =========================================================
+
+# ============================================================
 # IAM
-# =========================================================
+# ============================================================
 
 output "ec2_ssm_role_arn" {
   description = "EC2 SSM IAM role ARN"
@@ -74,9 +77,10 @@ output "ec2_ssm_instance_profile" {
   value       = aws_iam_instance_profile.ec2_ssm.name
 }
 
-# =========================================================
+
+# ============================================================
 # SECURITY GROUPS
-# =========================================================
+# ============================================================
 
 output "alb_security_group_id" {
   description = "ALB security group ID"
@@ -103,19 +107,35 @@ output "vpc_endpoint_security_group_id" {
   value       = aws_security_group.vpc_endpoint.id
 }
 
-# =========================================================
+
+# ============================================================
 # SECRETS MANAGER
-# =========================================================
+# ============================================================
 
 output "windows_web_a_admin_secret_name" {
   description = "Secrets Manager secret for Windows Web A Administrator"
   value       = aws_secretsmanager_secret.windows_web_a_admin.name
 }
 
+output "windows_web_a_admin_secret_arn" {
+  description = "Secrets Manager ARN for Windows Web A Administrator"
+  value       = aws_secretsmanager_secret.windows_web_a_admin.arn
+}
+
 output "windows_web_b_admin_secret_name" {
   description = "Secrets Manager secret for Windows Web B Administrator"
   value       = aws_secretsmanager_secret.windows_web_b_admin.name
 }
+
+output "windows_web_b_admin_secret_arn" {
+  description = "Secrets Manager ARN for Windows Web B Administrator"
+  value       = aws_secretsmanager_secret.windows_web_b_admin.arn
+}
+
+
+# ============================================================
+# VPC ENDPOINT
+# ============================================================
 
 output "secretsmanager_endpoint_id" {
   description = "Secrets Manager VPC endpoint ID"

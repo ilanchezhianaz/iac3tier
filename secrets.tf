@@ -1,27 +1,66 @@
-# =========================================================
-# WINDOWS WEB A ADMINISTRATOR SECRET
-# =========================================================
+# ============================================================
+# Secrets Manager - Windows Web A Administrator Credentials
+# ============================================================
+
+resource "random_password" "windows_web_a_admin" {
+  length           = 20
+  special          = true
+  override_special = "!@#$%^&*()-_=+"
+}
 
 resource "aws_secretsmanager_secret" "windows_web_a_admin" {
-  name        = "${var.project_name}/Windows-Web-A/Administrator"
-  description = "Administrator password for ${var.project_name} Windows Web A"
+  name        = "3Tier/Windows-Web-A/Administrator"
+  description = "Administrator password for 3Tier Windows Web A"
 
   tags = {
-    Name    = "${var.project_name}-Windows-Web-A-Admin"
-    Purpose = "Windows Administrator Credentials"
+    Name        = "3Tier-Windows-Web-A-Admin"
+    Project     = "3Tier"
+    Environment = "POC"
+    Owner       = "Ilan"
+    Purpose     = "Windows Administrator Credentials"
+    ManagedBy   = "Terraform"
   }
 }
 
-# =========================================================
-# WINDOWS WEB B ADMINISTRATOR SECRET
-# =========================================================
+resource "aws_secretsmanager_secret_version" "windows_web_a_admin" {
+  secret_id = aws_secretsmanager_secret.windows_web_a_admin.id
+
+  secret_string = jsonencode({
+    username = "Administrator"
+    password = random_password.windows_web_a_admin.result
+  })
+}
+
+
+# ============================================================
+# Secrets Manager - Windows Web B Administrator Credentials
+# ============================================================
+
+resource "random_password" "windows_web_b_admin" {
+  length           = 20
+  special          = true
+  override_special = "!@#$%^&*()-_=+"
+}
 
 resource "aws_secretsmanager_secret" "windows_web_b_admin" {
-  name        = "${var.project_name}/Windows-Web-B/Administrator"
-  description = "Administrator password for ${var.project_name} Windows Web B"
+  name        = "3Tier/Windows-Web-B/Administrator"
+  description = "Administrator password for 3Tier Windows Web B"
 
   tags = {
-    Name    = "${var.project_name}-Windows-Web-B-Admin"
-    Purpose = "Windows Administrator Credentials"
+    Name        = "3Tier-Windows-Web-B-Admin"
+    Project     = "3Tier"
+    Environment = "POC"
+    Owner       = "Ilan"
+    Purpose     = "Windows Administrator Credentials"
+    ManagedBy   = "Terraform"
   }
+}
+
+resource "aws_secretsmanager_secret_version" "windows_web_b_admin" {
+  secret_id = aws_secretsmanager_secret.windows_web_b_admin.id
+
+  secret_string = jsonencode({
+    username = "Administrator"
+    password = random_password.windows_web_b_admin.result
+  })
 }

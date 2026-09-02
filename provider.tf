@@ -4,7 +4,12 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 5.0"
+      version = "~> 6.0"
+    }
+
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.7"
     }
   }
 }
@@ -14,9 +19,9 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Environment = var.environment
-      Project     = var.project_name
-      Owner       = var.owner
+      Project     = "3Tier"
+      Environment = "POC"
+      Owner       = "Ilan"
       ManagedBy   = "Terraform"
     }
   }
